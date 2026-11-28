@@ -278,7 +278,7 @@
                 >
             </div>
 
-            <div class="login-form-group">
+            <div class="form-group">
                 <label for="password">Password</label>
 
                 <input

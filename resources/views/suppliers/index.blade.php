@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Daftar Supplier Bahan Baku</title>
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/supplier.css') }}">
 </head>
 <body>
     <header>
@@ -12,8 +12,16 @@
     </header>
     
     <nav style="display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap;">
-        <a href="{{ route('supplier.index') }}">Daftar Supplier</a>
-        <a href="{{ route('supplier.create') }}">Tambah Supplier</a>
+        <a href="{{ route('beranda') }}">Beranda</a>
+        @if (Auth::check() && in_array(Auth::user()->role, ['admin', 'kasir']))
+            <a href="{{ route('menu.index') }}">Menu</a>
+        @endif
+        @if (Auth::check() && in_array(Auth::user()->role, ['admin', 'petugas']))
+            <a href="{{ route('meja.index') }}">Meja</a>
+        @endif
+        <a href="{{ route('pegawai.index') }}">Pegawai</a>
+        <a href="{{ route('supplier.index') }}" style="font-weight: bold; text-decoration: underline;">Supplier</a>
+        <a href="{{ route('supplier.create') }}">+ Tambah Supplier</a>
         
         @auth
             <span style="background: rgba(255, 255, 255, 0.3); padding: 4px 10px; border-radius: 4px; font-size: 13px; font-weight: 600; color: #1E293B;">

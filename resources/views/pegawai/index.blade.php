@@ -8,9 +8,18 @@
 <body>
     <header>
         <h1>Manajemen Staff & Pegawai Restoran</h1>
-        <nav style="margin-top: 10px;">
+        <nav style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+            <a href="{{ route('beranda') }}">Beranda</a>
             @auth
-                <span>Halo, <strong>Hekal</strong> ({{ Auth::user()->role }})</span> | 
+                @if (in_array(Auth::user()->role, ['admin', 'kasir']))
+                    <a href="{{ route('menu.index') }}">Menu</a>
+                @endif
+                @if (in_array(Auth::user()->role, ['admin', 'petugas']))
+                    <a href="{{ route('meja.index') }}">Meja</a>
+                @endif
+                <a href="{{ route('pegawai.index') }}" style="font-weight: bold; text-decoration: underline;">Pegawai</a>
+                <a href="{{ route('supplier.index') }}">Supplier</a>
+                <span>| Halo, <strong>{{ Auth::user()->name }}</strong> ({{ Auth::user()->role }})</span>
                 <form action="{{ route('logout') }}" method="POST" style="display:inline;">
                     @csrf
                     <button type="submit" style="background:#e74c3c; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer;">Logout</button>

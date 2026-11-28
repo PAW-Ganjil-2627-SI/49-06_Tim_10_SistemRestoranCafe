@@ -1,9 +1,11 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MejaController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\SupplierController;
 
 // LOGIN: hanya untuk pengunjung yang belum login
 Route::middleware('guest')->group(function () {
@@ -27,34 +29,60 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    // ADMIN DAN KASIR
+    /*
+    |----------------------------------------------------------------------
+    | MODUL MENU (Muhammad Rizky)
+    |----------------------------------------------------------------------
+    */
     Route::middleware('role:admin,kasir')->group(function () {
-
-        // READ
-        Route::get('/menu', [MenuController::class, 'index'])
-            ->name('menu.index');
-
-        // CREATE
-        Route::get('/menu/tambah', [MenuController::class, 'create'])
-            ->name('menu.create');
-
-        Route::post('/menu/simpan', [MenuController::class, 'store'])
-            ->name('menu.store');
-
-        // UPDATE
-        Route::get('/menu/{id}/edit', [MenuController::class, 'edit'])
-            ->whereNumber('id')
-            ->name('menu.edit');
-
-        Route::put('/menu/{id}', [MenuController::class, 'update'])
-            ->whereNumber('id')
-            ->name('menu.update');
+        Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');
+        Route::get('/menu/tambah', [MenuController::class, 'create'])->name('menu.create');
+        Route::post('/menu/simpan', [MenuController::class, 'store'])->name('menu.store');
+        Route::get('/menu/{id}/edit', [MenuController::class, 'edit'])->whereNumber('id')->name('menu.edit');
+        Route::put('/menu/{id}', [MenuController::class, 'update'])->whereNumber('id')->name('menu.update');
     });
 
-    // KHUSUS ADMIN: DELETE
     Route::middleware('role:admin')->group(function () {
-        Route::delete('/menu/{id}', [MenuController::class, 'destroy'])
-            ->whereNumber('id')
-            ->name('menu.destroy');
+        Route::delete('/menu/{id}', [MenuController::class, 'destroy'])->whereNumber('id')->name('menu.destroy');
     });
+
+    /*
+    |----------------------------------------------------------------------
+    | MODUL STAFF & PEGAWAI (Haikal Hadamean Siregar)
+    |----------------------------------------------------------------------
+    */
+    Route::get('/pegawai', [PegawaiController::class, 'index'])->name('pegawai.index');
+    Route::get('/pegawai/create', [PegawaiController::class, 'create'])->name('pegawai.create');
+    Route::post('/pegawai', [PegawaiController::class, 'store'])->name('pegawai.store');
+    Route::get('/pegawai/{pegawai}/edit', [PegawaiController::class, 'edit'])->name('pegawai.edit');
+    Route::put('/pegawai/{pegawai}', [PegawaiController::class, 'update'])->name('pegawai.update');
+
+    Route::middleware('role:admin')->group(function () {
+        Route::delete('/pegawai/{pegawai}', [PegawaiController::class, 'destroy'])->name('pegawai.destroy');
+    });
+
+    /*
+    |----------------------------------------------------------------------
+    | MODUL MASTER MEJA & AREA (I Made Priananda Pratama)
+    |----------------------------------------------------------------------
+    */
+    Route::middleware('role:admin,petugas')->group(function () {
+        Route::get('/meja', [MejaController::class, 'index'])->name('meja.index');
+        Route::get('/meja/create', [MejaController::class, 'create'])->name('meja.create');
+        Route::post('/meja', [MejaController::class, 'store'])->name('meja.store');
+        Route::get('/meja/{id}/edit', [MejaController::class, 'edit'])->name('meja.edit');
+        Route::put('/meja/{id}', [MejaController::class, 'update'])->name('meja.update');
+    });
+
+    Route::middleware('role:admin')->group(function () {
+        Route::delete('/meja/{id}', [MejaController::class, 'destroy'])->name('meja.destroy');
+    });
+
+    /*
+    |----------------------------------------------------------------------
+    | MODUL SUPPLIER BAHAN BAKU (Nadiya Laela Shobrina)
+    | (hapus dibatasi admin di dalam SupplierController::destroy)
+    |----------------------------------------------------------------------
+    */
+    Route::resource('supplier', SupplierController::class)->except(['show']);
 });

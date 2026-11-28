@@ -1,5 +1,5 @@
 
-@extends('layouts.app')
+@extends('layouts.meja')
 
 @section('title', 'Master Meja & Area')
 

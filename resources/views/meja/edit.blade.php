@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.meja')
 
 @section('title', 'Edit Data Meja')
 

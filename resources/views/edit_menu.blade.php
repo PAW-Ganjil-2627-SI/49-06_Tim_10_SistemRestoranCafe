@@ -19,7 +19,12 @@
 
     <nav>
         <a href="{{ route('beranda') }}">Beranda</a>
-        <a href="{{ route('menu.index') }}">Daftar Menu</a>
+        <a href="{{ route('menu.index') }}">Menu</a>
+        @if (in_array(auth()->user()->role, ['admin', 'petugas']))
+            <a href="{{ route('meja.index') }}">Meja</a>
+        @endif
+        <a href="{{ route('pegawai.index') }}">Pegawai</a>
+        <a href="{{ route('supplier.index') }}">Supplier</a>
     </nav>
 </header>
 

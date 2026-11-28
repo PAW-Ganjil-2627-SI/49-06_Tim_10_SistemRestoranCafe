@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Edit Supplier</title>
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/supplier.css') }}">
 </head>
 <body>
     <header>

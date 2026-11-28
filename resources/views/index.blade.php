@@ -16,38 +16,49 @@
         </span>
     </a>
 
-    <nav style="display: flex; align-items: center; gap: 20px; margin-left: auto; margin-right: 20px;">
+    <nav style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-left: auto;">
         <a class="active" href="{{ route('beranda') }}">Beranda</a>
-        <a href="{{ route('menu.index') }}">Daftar Menu</a>
         @auth
-            <a class="nav-button" href="{{ route('menu.create') }}">
-                + Tambah Menu
-            </a>
-        @endauth
-        
-<div style="display: flex; align-items: center; gap: 15px;">
-    @auth
-        <div style="text-align: right;">
-            <strong>{{ auth()->user()->name }}</strong>
-            <small style="display: block; color: #666;">
-                {{ ucfirst(auth()->user()->role) }}
-            </small>
-        </div>
+            @if (in_array(auth()->user()->role, ['admin', 'kasir']))
+                <a href="{{ route('menu.index') }}">Menu</a>
+            @endif
+            @if (in_array(auth()->user()->role, ['admin', 'petugas']))
+                <a href="{{ route('meja.index') }}">Meja</a>
+            @endif
+            <a href="{{ route('pegawai.index') }}">Pegawai</a>
+            <a href="{{ route('supplier.index') }}">Supplier</a>
 
-        <form method="POST" action="{{ route('logout') }}" style="display: inline; margin: 0;">
-            @csrf
-            <button type="submit"
-                style="background-color: #2e4d38; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 500;">
-                Log Out
-            </button>
-        </form>
-    @else
-        <a href="{{ route('login') }}"
-            style="background-color: #2e4d38; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 500;">
-            Login
-        </a>
-    @endauth
-</div>
+            @if (in_array(auth()->user()->role, ['admin', 'kasir']))
+                <a class="nav-button" href="{{ route('menu.create') }}">
+                    + Tambah Menu
+                </a>
+            @endif
+        @endauth
+
+        <div style="display: flex; align-items: center; gap: 15px;">
+            @auth
+                <div style="text-align: right;">
+                    <strong>{{ auth()->user()->name }}</strong>
+                    <small style="display: block; color: #666;">
+                        {{ ucfirst(auth()->user()->role) }}
+                    </small>
+                </div>
+
+                <form method="POST" action="{{ route('logout') }}" style="display: inline; margin: 0;">
+                    @csrf
+                    <button type="submit"
+                        style="background-color: #2e4d38; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 500;">
+                        Log Out
+                    </button>
+                </form>
+            @else
+                <a href="{{ route('login') }}"
+                    style="background-color: #2e4d38; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 500;">
+                    Login
+                </a>
+            @endauth
+        </div>
+    </nav>
 
 </header>
 

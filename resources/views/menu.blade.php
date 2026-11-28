@@ -19,9 +19,14 @@
 
     <nav>
         <a href="{{ route('beranda') }}">Beranda</a>
-        <a class="active" href="{{ route('menu.index') }}">Daftar Menu</a>
-
+        <a class="active" href="{{ route('menu.index') }}">Menu</a>
         @auth
+            @if (in_array(auth()->user()->role, ['admin', 'petugas']))
+                <a href="{{ route('meja.index') }}">Meja</a>
+            @endif
+            <a href="{{ route('pegawai.index') }}">Pegawai</a>
+            <a href="{{ route('supplier.index') }}">Supplier</a>
+
             <span>{{ auth()->user()->name }} ({{ ucfirst(auth()->user()->role) }})</span>
 
             <a class="nav-button" href="{{ route('menu.create') }}">
