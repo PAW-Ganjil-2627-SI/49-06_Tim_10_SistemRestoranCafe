@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Rasa Kita | Beranda</title>
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
-<header class="header" style="display: flex; justify-content: space-between; align-items: center;">
+<header class="header" style="display:` flex; justify-content: space-between; align-items: center;">
     <a href="{{ route('beranda') }}" class="brand">
         <span class="logo">RK</span>
         <span>Rasa Kita

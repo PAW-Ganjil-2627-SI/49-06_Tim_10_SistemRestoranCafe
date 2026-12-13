@@ -86,3 +86,8 @@ Route::middleware('auth')->group(function () {
     */
     Route::resource('supplier', SupplierController::class)->except(['show']);
 });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/BukuMenu', function () {
+    return \Illuminate\Support\Facades\DB::table('menu')->get();
+});
