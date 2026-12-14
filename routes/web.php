@@ -90,4 +90,8 @@ Route::middleware('auth')->group(function () {
 // Endpoint API untuk praktikum deployment
 Route::get('/api/BukuMenu', function () {
     return \Illuminate\Support\Facades\DB::table('menu')->get();
+<<<<<<< HEAD
 });
+=======
+});
+>>>>>>> db9b80445479aa61f21f4c469dade8b6ca492350
