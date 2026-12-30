@@ -8,4 +8,9 @@ class Pegawai extends Model
     protected $table = 'pegawai';
     public $timestamps = false;
     protected $fillable = ['nama', 'jabatan', 'nomor'];
+
+    public function meja() {
+    return $this->hasMany(Meja::class, 'pegawai_id');
 }
+};
+

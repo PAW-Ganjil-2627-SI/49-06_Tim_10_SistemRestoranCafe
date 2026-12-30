@@ -18,5 +18,9 @@ class Meja extends Model
         'kapasitas',
         'zona',
         'status',
+        'pegawai_id',
     ];
+    public function pegawai() {
+        return $this->belongsTo(Pegawai::class, 'pegawai_id');
+    }
 }

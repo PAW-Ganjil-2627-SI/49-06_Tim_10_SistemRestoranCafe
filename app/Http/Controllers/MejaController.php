@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class MejaController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $meja = Meja::orderBy('id', 'asc')->get();
         return view('meja.index', compact('meja'));
@@ -25,6 +25,7 @@ class MejaController extends Controller
             'kapasitas' => 'required|integer',
             'zona' => 'required|in:Indoor,VIP',
             'status' => 'required|in:Tersedia,Terisi',
+            'pegawai_id' => 'nullable|exists:pegawai.id',
         ]);
 
         Meja::create($request->all());
@@ -45,6 +46,7 @@ class MejaController extends Controller
             'kapasitas' => 'required|integer',
             'zona' => 'required|in:Indoor,VIP',
             'status' => 'required|in:Tersedia,Terisi',
+            'pegawai_id' => 'nullable|exists:pegawai.id',
         ]);
 
         $meja = Meja::findOrFail($id);
