@@ -59,6 +59,9 @@
             <label>Catatan</label>
             <textarea name="catatan" rows="4" placeholder="Catatan tambahan">{{ old('catatan') }}</textarea>
 
+            <label>Penerima</label>
+            <input name="penerima" placeholder="Penerima" value="{{ old('penerima') }}" required>
+
             <button type="submit" name="simpan">Simpan</button>
         </form>
         <br>

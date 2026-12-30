@@ -57,6 +57,7 @@
                     <th>Jenis Pasokan</th>
                     <th>Nomor Kontak</th>
                     <th>Catatan</th>
+                    <th>Penerima</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
@@ -69,7 +70,7 @@
                     <td>{{ $supplier->jenis_pasokan }}</td>
                     <td>{{ $supplier->nomor_kontak }}</td>
                     <td>{{ $supplier->catatan }}</td>
-                    <td>
+                    <td>{{ $supplier->penerima }}</td>
                         <a href="{{ route('supplier.edit', $supplier->id_supplier) }}" style="background: #81A6C6; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-size: 12px; display: inline-block; margin-bottom: 3px;">Edit</a>
                         
                         @if(Auth::check() && Auth::user()->role === 'admin')
