@@ -112,6 +112,10 @@
                                 Rp{{ number_format($item->harga, 0, ',', '.') }}
                             </td>
 
+                            <th>Supplier</th>
+                            <td> {{ $item->nama_supplier ?? 'Belum ditentukan' }}
+                                <td>
+
                             @auth
                                 <td>
                                     <div class="actions">

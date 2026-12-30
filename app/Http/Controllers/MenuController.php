@@ -26,13 +26,17 @@ class MenuController extends Controller
     }
 
     // Daftar menu bisa dilihat semua orang
-    public function index()
+   public function index()
     {
-        $menu = DB::table('menu')->orderBy('id', 'desc')->get();
+        $menu = DB::table('menu')
+            ->leftJoin('supplier', 'menu.supplier_id', '=', 'supplier.id_supplier')
+            ->select('menu.*', 'supplier.nama_supplier')
+            ->orderByRaw('menu.supplier_id IS NOT NULL')
+            ->orderByDesc('menu.id')
+            ->get();
 
         return view('menu', compact('menu'));
-    }   
-
+    }
     // Form tambah hanya untuk admin
     public function create()
     {
