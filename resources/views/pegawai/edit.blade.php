@@ -41,6 +41,18 @@
             </p>
 
             <p>
+                <label>Meja Tugas Utama (Opsional):</label><br>
+                <select name="meja_id">
+                    <option value="">-- Tidak Ada / Kosong --</option>
+                    @foreach($meja as $m)
+                        <option value="{{ $m->id }}" {{ old('meja_id', $pegawai->meja_id) == $m->id ? 'selected' : '' }}>
+                            Meja {{ $m->nomor_meja }} ({{ $m->zona }})
+                        </option>
+                    @endforeach
+                </select>
+            </p>
+
+            <p>
                 <button type="submit">Simpan Perubahan</button>
             </p>
         </form>

@@ -52,6 +52,7 @@
                     <th>Nama Pegawai</th>
                     <th>Jabatan</th>
                     <th>Nomor Kontak</th>
+                    <th>Meja Tugas Utama</th>
                     @auth
                     <th>Aksi</th>
                     @endauth
@@ -64,6 +65,7 @@
                     <td>{{ $d->nama }}</td>
                     <td>{{ $d->jabatan }}</td>
                     <td>{{ $d->nomor }}</td>
+                    <td>{{ $d->meja ? 'Meja ' . $d->meja->nomor_meja . ' (' . $d->meja->zona . ')' : '-' }}</td>
                     @auth
                     <td>
                         <a href="{{ route('pegawai.edit', $d->id) }}" style="background: #f39c12; color: white; padding: 5px 10px; text-decoration: none; border-radius: 3px;">Edit</a>
@@ -78,6 +80,29 @@
                         @endif
                     </td>
                     @endauth
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+
+        <br>
+        <h3>Jumlah Staff per Meja</h3>
+        <table border="1" cellpadding="10" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Meja</th>
+                    <th>Zona</th>
+                    <th>Jumlah Staff</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($mejaCount as $m)
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>Meja {{ $m->nomor_meja }}</td>
+                    <td>{{ $m->zona }}</td>
+                    <td>{{ $m->pegawai_count }}</td>
                 </tr>
                 @endforeach
             </tbody>

@@ -19,4 +19,9 @@ class Meja extends Model
         'zona',
         'status',
     ];
+
+    public function pegawai()
+    {
+        return $this->hasMany(Pegawai::class, 'meja_id');
+    }
 }
