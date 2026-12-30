@@ -40,25 +40,34 @@ class MenuController extends Controller
     // Form tambah hanya untuk admin
     public function create()
     {
-        return view('tambah_menu');
+        $supplier = DB::table('supplier')->get();
+
+        return view('tambah_menu', compact('supplier'));
     }
 
     // Menyimpan menu
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'nama_menu' => 'required|string|max:100',
-            'kategori' => 'required|in:Makanan,Minuman,Dessert',
+        $request->validate([
+            'nama_menu' => 'required|string|max:255',
+            'kategori' => 'required',
             'deskripsi' => 'required|string',
-            'harga' => 'required|integer|min:0',
+            'harga' => 'required|numeric|min:0',
+            'supplier_id' => 'nullable|exists:supplier,id_supplier',
         ]);
 
-        DB::table('menu')->insert($data);
+        DB::table('menu')->insert([
+            'nama_menu' => $request->nama_menu,
+            'kategori' => $request->kategori,
+            'deskripsi' => $request->deskripsi,
+            'harga' => $request->harga,
+            'supplier_id' => $request->supplier_id,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
 
-        return redirect()->route('menu.index')
-            ->with('success', 'Menu berhasil ditambahkan!');
+        return redirect()->route('menu.index');
     }
-
     // Form edit
     public function edit($id)
     {

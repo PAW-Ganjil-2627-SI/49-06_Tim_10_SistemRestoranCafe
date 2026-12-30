@@ -80,18 +80,19 @@
 
         <div class="table-scroll">
             <table>
-                <thead>
-                    <tr>
-                        <th>Nama Menu</th>
-                        <th>Kategori</th>
-                        <th>Deskripsi</th>
-                        <th>Harga</th>
+            <thead>
+                <tr>
+                    <th>Nama Menu</th>
+                    <th>Kategori</th>
+                    <th>Deskripsi</th>
+                    <th>Harga</th>
+                    <th>Supplier</th>
 
-                        @auth
-                            <th>Aksi</th>
-                        @endauth
-                    </tr>
-                </thead>
+                    @auth
+                        <th>Aksi</th>
+                    @endauth
+                </tr>
+            </thead>
 
                 <tbody>
                     @forelse ($menu as $item)
@@ -112,9 +113,8 @@
                                 Rp{{ number_format($item->harga, 0, ',', '.') }}
                             </td>
 
-                            <th>Supplier</th>
-                            <td> {{ $item->nama_supplier ?? 'Belum ditentukan' }}
-                                <td>
+                        
+                            <td>{{ $item->nama_supplier ?? 'Belum ditentukan' }}</td>
 
                             @auth
                                 <td>

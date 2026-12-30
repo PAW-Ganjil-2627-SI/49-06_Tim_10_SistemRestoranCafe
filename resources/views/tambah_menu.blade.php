@@ -94,6 +94,20 @@
                        value="{{ old('harga') }}" required>
             </div>
 
+            <div class="field">
+    <label for="supplier_id">Supplier</label>
+
+    <select id="supplier_id" name="supplier_id">
+        <option value="">Belum ditentukan</option>
+
+        @foreach ($supplier as $s)
+            <option value="{{ $s->id_supplier }}">
+                {{ $s->nama_supplier }}
+            </option>
+        @endforeach
+    </select>
+</div>
+
             <div class="form-actions">
                 <a href="{{ route('menu.index') }}"
                    class="button secondary">Batal</a>
