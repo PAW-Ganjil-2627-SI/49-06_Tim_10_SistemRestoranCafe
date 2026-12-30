@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Meja;
 use App\Models\Pegawai;
-use App\Models\Supplier;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -20,6 +19,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             AdminSeeder::class,
+            SupplierSeeder::class,
         ]);
 
         if (Meja::count() === 0) {
@@ -27,25 +27,6 @@ class DatabaseSeeder extends Seeder
                 ['nomor_meja' => 'M01', 'kapasitas' => 2, 'zona' => 'Indoor', 'status' => 'Tersedia'],
                 ['nomor_meja' => 'M02', 'kapasitas' => 4, 'zona' => 'Indoor', 'status' => 'Terisi'],
                 ['nomor_meja' => 'V01', 'kapasitas' => 6, 'zona' => 'VIP', 'status' => 'Tersedia'],
-            ]);
-        }
-
-        if (Supplier::count() === 0) {
-            Supplier::insert([
-                [
-                    'nama_supplier' => 'CV Segar Nusantara',
-                    'alamat' => 'Jl. Pasar Induk No. 12, Bandung',
-                    'jenis_pasokan' => 'Sayur & Buah',
-                    'nomor_kontak' => '081234567890',
-                    'catatan' => 'Pengiriman setiap pagi pukul 06.00',
-                ],
-                [
-                    'nama_supplier' => 'PT Prima Daging',
-                    'alamat' => 'Jl. Raya Cibiru No. 45, Bandung',
-                    'jenis_pasokan' => 'Daging & Unggas',
-                    'nomor_kontak' => '082198765432',
-                    'catatan' => 'Kirim dalam kemasan chilled',
-                ],
             ]);
         }
 
